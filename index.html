@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#164e3b">
+  <title>بستان الذكر</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18382e;
+      --muted: #687a70;
+      --green: #176348;
+      --green-dark: #104b38;
+      --lime: #d1e591;
+      --paper: #f8f8f1;
+      --line: #e4e8dc;
+      --gold: #e5ad54;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .topbar {
+      min-height: 74px;
+      padding: 0 max(24px, calc((100vw - 1120px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #164e3b;
+      color: #fffdf5;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff4d;
+      border-radius: 50%;
+      color: var(--lime);
+      font-size: 21px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .save-button, .sound-button {
+      min-height: 42px;
+      padding: 0 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #ffffff54;
+      border-radius: 6px;
+      color: #fffdf5;
+      background: #ffffff12;
+      cursor: pointer;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .save-button:hover, .sound-button:hover { background: #ffffff25; }
+    .save-button:active, .sound-button:active { transform: translateY(1px); }
+    .save-button:focus-visible, .sound-button:focus-visible, .count-button:focus-visible, .reset-button:focus-visible {
+      outline: 3px solid #edc66f;
+      outline-offset: 3px;
+    }
+
+    main {
+      width: min(100% - 40px, 1040px);
+      margin: 0 auto;
+      padding: 38px 0 48px;
+    }
+
+    .intro {
+      margin-bottom: 24px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: #a36e2e;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .intro-note {
+      max-width: 310px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .garden {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #dce4d2;
+      border-radius: 9px;
+      background: #dbd9a6;
+      box-shadow: 0 12px 34px #29453112;
+    }
+
+    #landscape {
+      width: 100%;
+      height: clamp(230px, 36vw, 350px);
+      display: block;
+    }
+
+    .scene-label {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #ffffff8c;
+      border-radius: 5px;
+      color: #fffef6;
+      background: #193e34a8;
+      backdrop-filter: blur(5px);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .scene-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5c66f;
+      box-shadow: 0 0 0 3px #ffffff30;
+    }
+
+    .weather-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 8px 12px;
+      border: 1px solid #ffffff8c;
+      border-radius: 5px;
+      color: #fffef6;
+      background: #193e34a8;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .visitor-message {
+      position: absolute;
+      z-index: 1;
+      top: 52px;
+      left: 50%;
+      max-width: calc(100% - 32px);
+      padding: 9px 14px;
+      transform: translateX(-50%);
+      border: 1px solid #ffffffa8;
+      border-radius: 6px;
+      color: #18382e;
+      background: #fffdf0ed;
+      box-shadow: 0 5px 18px #18382e24;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .visitor-message[hidden], .weather-label[hidden] { display: none; }
+
+    .land-stats {
+      position: absolute;
+      bottom: 15px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border-radius: 5px;
+      color: #fffef6;
+      background: #193e34bc;
+      font-size: 13px;
+    }
+
+    .land-stats strong { color: #e8d893; font-size: 17px; }
+
+    .counter-area {
+      padding: 27px 0 25px;
+      display: grid;
+      grid-template-columns: 1fr minmax(180px, 260px) 1fr;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .progress-copy { min-width: 0; }
+    .progress-copy p { margin: 0; }
+    .progress-label { color: var(--muted); font-size: 13px; }
+    .progress-number { margin-top: 5px !important; font-size: 18px; font-weight: 800; }
+    .progress-number span { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+    .progress-track {
+      height: 7px;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #e4e8dc;
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #a8c864, #287953);
+      transition: width 300ms ease;
+    }
+
+    .counter-center { text-align: center; }
+    .dhikr { margin: 0; color: var(--green-dark); font-size: 19px; font-weight: 800; }
+    .count-number {
+      margin: 1px 0 10px;
+      color: var(--ink);
+      font-size: 48px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .count-button {
+      min-width: 174px;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      background: var(--green);
+      box-shadow: 0 4px 0 #104b38;
+      cursor: pointer;
+      font-weight: 800;
+      transition: background 160ms ease, transform 100ms ease, box-shadow 100ms ease;
+    }
+
+    .count-button:hover { background: #207655; }
+    .count-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #104b38; }
+
+    .right-copy { text-align: left; }
+    .next-label { color: var(--muted); font-size: 13px; }
+    .next-value { margin: 5px 0 0; font-size: 18px; font-weight: 800; }
+    .save-status { min-height: 21px; margin: 7px 0 0; color: var(--green); font-size: 12px; }
+
+    .other-adhkar {
+      padding: 19px 0 21px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .other-adhkar-label { margin-left: 3px; color: var(--muted); font-size: 13px; }
+    .dhikr-tag {
+      padding: 7px 12px;
+      border: 1px solid #e2e7da;
+      border-radius: 4px;
+      color: #40584b;
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hadith {
+      padding: 19px 21px;
+      border-right: 3px solid #b99048;
+      background: #f0f1e7;
+    }
+
+    .hadith-title { margin: 0 0 7px; color: #80602e; font-size: 12px; font-weight: 800; }
+    .hadith blockquote { margin: 0; color: #31493d; font-size: 15px; line-height: 2; }
+    .source { color: #728076; font-size: 12px; white-space: nowrap; }
+
+    .reset-button {
+      margin-top: 17px;
+      padding: 5px 0;
+      border: 0;
+      color: #7c8580;
+      background: transparent;
+      cursor: pointer;
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .topbar { min-height: 64px; padding: 0 18px; }
+      .header-actions { gap: 6px; }
+      .save-button, .sound-button { min-height: 40px; padding: 0 10px; font-size: 12px; }
+      main { width: min(100% - 32px, 520px); padding-top: 27px; }
+      .intro { display: block; }
+      .intro-note { margin-top: 7px; }
+      .counter-area { grid-template-columns: 1fr 1fr; gap: 18px 10px; padding: 21px 0; }
+      .counter-center { grid-column: 1 / -1; grid-row: 1; }
+      .progress-copy { grid-column: 1; grid-row: 2; }
+      .right-copy { grid-column: 2; grid-row: 2; }
+      .right-copy { text-align: left; }
+      .count-number { font-size: 42px; }
+      .scene-label { top: 11px; right: 11px; }
+      .weather-label { top: 11px; left: 11px; }
+      .visitor-message { top: 52px; font-size: 12px; }
+      .land-stats { right: 11px; bottom: 11px; }
+      .hadith { padding: 16px; }
+    }
+
+    @media (max-width: 390px) {
+      .sound-text { display: none; }
+      .sound-button { width: 40px; padding: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ن</span><span>بُستان الذِّكر</span></div>
+    <div class="header-actions">
+      <button class="sound-button" id="soundButton" type="button" aria-label="كتم الأصوات" aria-pressed="true" title="كتم الأصوات">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="sound-text" id="soundText">الصوت يعمل</span>
+      </button>
+      <button class="save-button" id="saveButton" type="button" title="حفظ عدد التسبيحات">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h12l3 3v13H4V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 4v6h8V4M8 20v-6h8v6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        حفظ التسبيحات
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">ذِكرٌ يُزهر</p>
+        <h1 id="pageTitle">ازرع بستانك بالتسبيح</h1>
+      </div>
+      <p class="intro-note">كل تسبيحة تقرّب أرضك من الخُضرة. ابدأ بنخلة، ودع الذكر ينمّي بستانك.</p>
+    </section>
+
+    <section class="garden" aria-label="مشهد البستان يتغير مع عدد التسبيحات">
+      <canvas id="landscape" role="img" aria-label="أرض صحراوية عليها نخلة واحدة"></canvas>
+      <div class="scene-label"><span class="scene-dot" aria-hidden="true"></span><span id="sceneName">بداية الحكاية</span></div>
+      <div class="weather-label" id="weatherLabel" hidden></div>
+      <div class="visitor-message" id="visitorMessage" role="status" hidden></div>
+      <div class="land-stats"><span aria-hidden="true">♧</span><span>نخلات بستانك</span><strong id="palmCount">١</strong></div>
+    </section>
+
+    <section class="counter-area" aria-label="عداد التسبيح">
+      <div class="progress-copy">
+        <p class="progress-label">رحلتك نحو الأرض الخضراء</p>
+        <p class="progress-number"><span id="progressCount">٠</span> <span>من ١٬٠٠٠٬٠٠٠</span></p>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="التقدم نحو المليون" aria-valuemin="0" aria-valuemax="1000000" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="counter-center">
+        <p class="dhikr">سُبْحَانَ اللهِ العَظِيمِ وَبِحَمْدِهِ</p>
+        <p class="count-number" id="countNumber" aria-live="polite">٠</p>
+        <button class="count-button" id="countButton" type="button">سَبِّح الآن</button>
+      </div>
+
+      <div class="progress-copy right-copy">
+        <p class="next-label">النخلة التالية بعد</p>
+        <p class="next-value" id="nextPalm">١٬٠٠٠ تسبيحة</p>
+        <p class="save-status" id="saveStatus" aria-live="polite">يُحفظ تقدمك تلقائيًا</p>
+      </div>
+    </section>
+
+    <section class="other-adhkar" aria-label="أذكار أخرى">
+      <span class="other-adhkar-label">وأذكارك الجميلة:</span>
+      <span class="dhikr-tag">أستغفر الله</span>
+      <span class="dhikr-tag">الحمد لله</span>
+      <span class="dhikr-tag">الله أكبر</span>
+    </section>
+
+    <section class="hadith" aria-labelledby="hadithTitle">
+      <p class="hadith-title" id="hadithTitle">فضل الذكر</p>
+      <blockquote>قال النبي صلى الله عليه وسلم: «مَنْ قَالَ: سُبْحَانَ اللهِ العَظِيمِ وَبِحَمْدِهِ، غُرِسَتْ لَهُ نَخْلَةٌ فِي الجَنَّةِ» <span class="source">رواه الترمذي</span></blockquote>
+    </section>
+
+    <button class="reset-button" id="resetButton" type="button">إعادة العداد إلى الصفر</button>
+  </main>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "bustan-aldhikr-count-v1";
+      const LAST_HADITH_KEY = "bustan-last-hadith-index-v1";
+      const GOAL = 1000000;
+      const SCENE_DURATION = 3 * 60 * 1000;
+      const SCENE_SEQUENCE = ["rain", "spring", "traveler", "sunset"];
+      const HADITHS = [
+        { text: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى", source: "متفق عليه" },
+        { text: "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت", source: "متفق عليه" },
+        { text: "المسلم من سلم المسلمون من لسانه ويده", source: "متفق عليه" },
+        { text: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه", source: "متفق عليه" },
+        { text: "الدين النصيحة", source: "رواه مسلم" },
+        { text: "الطهور شطر الإيمان", source: "رواه مسلم" },
+        { text: "الصلاة نور", source: "رواه مسلم" },
+        { text: "خيركم من تعلم القرآن وعلمه", source: "رواه البخاري" },
+        { text: "من لا يَرحم لا يُرحم", source: "متفق عليه" },
+        { text: "يسروا ولا تعسروا، وبشروا ولا تنفروا", source: "متفق عليه" },
+        { text: "الكلمة الطيبة صدقة", source: "متفق عليه" },
+        { text: "تبسمك في وجه أخيك لك صدقة", source: "رواه الترمذي" },
+        { text: "اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها، وخالق الناس بخلق حسن", source: "رواه الترمذي" },
+        { text: "لا ضرر ولا ضرار", source: "رواه ابن ماجه" },
+        { text: "من كان يؤمن بالله واليوم الآخر فليكرم ضيفه", source: "متفق عليه" },
+        { text: "من سلك طريقًا يلتمس فيه علمًا سهل الله له به طريقًا إلى الجنة", source: "رواه مسلم" },
+        { text: "أحب الأعمال إلى الله أدومها وإن قل", source: "متفق عليه" },
+        { text: "المؤمن للمؤمن كالبنيان يشد بعضه بعضًا", source: "متفق عليه" },
+        { text: "لا تحقرن من المعروف شيئًا", source: "رواه مسلم" },
+        { text: "الحياء لا يأتي إلا بخير", source: "متفق عليه" },
+        { text: "من غشنا فليس منا", source: "رواه مسلم" },
+        { text: "اتقوا النار ولو بشق تمرة", source: "متفق عليه" },
+        { text: "من لا يشكر الناس لا يشكر الله", source: "رواه الترمذي" },
+        { text: "ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب", source: "متفق عليه" },
+        { text: "المسلم أخو المسلم، لا يظلمه ولا يخذله ولا يحقره", source: "رواه مسلم" },
+        { text: "من كان في حاجة أخيه كان الله في حاجته", source: "متفق عليه" },
+        { text: "الراحمون يرحمهم الرحمن", source: "رواه الترمذي وأبو داود" },
+        { text: "من دل على خير فله مثل أجر فاعله", source: "رواه مسلم" },
+        { text: "من صلى علي واحدة صلى الله عليه بها عشرًا", source: "رواه مسلم" }
+      ];
+      const numberFormat = new Intl.NumberFormat("ar-EG");
+      const countButton = document.getElementById("countButton");
+      const saveButton = document.getElementById("saveButton");
+      const soundButton = document.getElementById("soundButton");
+      const soundText = document.getElementById("soundText");
+      const resetButton = document.getElementById("resetButton");
+      const countNumber = document.getElementById("countNumber");
+      const progressCount = document.getElementById("progressCount");
+      const progressTrack = document.getElementById("progressTrack");
+      const progressFill = document.getElementById("progressFill");
+      const palmCount = document.getElementById("palmCount");
+      const nextPalm = document.getElementById("nextPalm");
+      const sceneName = document.getElementById("sceneName");
+      const weatherLabel = document.getElementById("weatherLabel");
+      const visitorMessage = document.getElementById("visitorMessage");
+      const saveStatus = document.getElementById("saveStatus");
+      const canvas = document.getElementById("landscape");
+      const context = canvas.getContext("2d");
+      let count = readSavedCount();
+      let soundEnabled = true;
+      let audioContext = null;
+      let rainSource = null;
+      let travelerActive = false;
+      let travelerStartedAt = 0;
+      let rainActive = false;
+      let currentScene = "desert";
+      let sceneStartedAt = 0;
+      let nextSceneIndex = 0;
+      let nextLightningAt = 0;
+      let lightningUntil = 0;
+      let lastFrameAt = 0;
+      let sceneFrame = 0;
+      let rainDrops = [];
+      let lastHadithIndex = -1;
+
+      function readSavedCount() {
+        try {
+          const value = Number.parseInt(localStorage.getItem(STORAGE_KEY) || "0", 10);
+          return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      function saveCount(showMessage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, String(count));
+          if (showMessage) {
+            saveStatus.textContent = "تم حفظ تسبيحاتك بنجاح";
+            window.setTimeout(() => {
+              if (saveStatus.textContent === "تم حفظ تسبيحاتك بنجاح") {
+                saveStatus.textContent = "يُحفظ تقدمك تلقائيًا";
+              }
+            }, 2200);
+          }
+        } catch {
+          saveStatus.textContent = "تعذّر الحفظ في هذا المتصفح";
+        }
+      }
+
+      function format(value) {
+        return numberFormat.format(value);
+      }
+
+      function render() {
+        const palms = Math.floor(count / 1000) + 1;
+        const progress = Math.min(count / GOAL, 1);
+        countNumber.textContent = format(count);
+        progressCount.textContent = format(Math.min(count, GOAL));
+        palmCount.textContent = format(palms);
+        progressFill.style.width = `${progress * 100}%`;
+        progressTrack.setAttribute("aria-valuenow", String(Math.min(count, GOAL)));
+
+        if (count >= GOAL) {
+          nextPalm.textContent = "اكتمل البستان";
+        } else {
+          const untilNext = 1000 - (count % 1000);
+          nextPalm.textContent = `${format(untilNext)} تسبيحة`;
+        }
+
+        if (currentScene === "rain") {
+          sceneName.textContent = "مطر وبرق";
+        } else if (currentScene === "spring") {
+          sceneName.textContent = "ربيع وعصافير";
+        } else if (currentScene === "traveler") {
+          sceneName.textContent = "ضيف على الجمل";
+        } else if (currentScene === "sunset") {
+          sceneName.textContent = "وقت الغروب";
+        } else if (count >= GOAL) {
+          sceneName.textContent = "أرضٌ خضراء";
+        } else {
+          sceneName.textContent = count === 0 ? "بداية الحكاية" : count < 1000 ? "أول الغرس" : "البستان ينمو";
+        }
+
+        canvas.setAttribute("aria-label", count >= GOAL
+          ? `بستان أخضر مكتمل، وعدد النخلات ${format(palms)}`
+          : `أرض صحراوية عليها ${format(palms)} من النخلات`);
+        drawLandscape(progress, palms, performance.now());
+      }
+
+      function palm(x, ground, scale, leafColor, trunkColor) {
+        context.save();
+        context.translate(x, ground);
+        context.scale(scale, scale);
+        context.strokeStyle = trunkColor;
+        context.lineWidth = 8;
+        context.lineCap = "round";
+        context.beginPath();
+        context.moveTo(0, 0);
+        context.bezierCurveTo(-5, -24, 7, -48, 1, -81);
+        context.stroke();
+        context.fillStyle = "#96613a";
+        for (let ring = 0; ring < 4; ring += 1) {
+          const y = -18 - ring * 15;
+          context.fillRect(-3 + (ring % 2), y, 7, 2);
+        }
+
+        const topX = 1;
+        const topY = -81;
+        for (let leaf = 0; leaf < 9; leaf += 1) {
+          const angle = (Math.PI * 2 * leaf) / 9 - Math.PI / 2;
+          const length = leaf % 2 === 0 ? 45 : 37;
+          const endX = topX + Math.cos(angle) * length;
+          const endY = topY + Math.sin(angle) * length * 0.72;
+          context.beginPath();
+          context.moveTo(topX, topY);
+          context.quadraticCurveTo(topX + Math.cos(angle - 0.35) * 19, topY + Math.sin(angle - 0.35) * 17, endX, endY);
+          context.quadraticCurveTo(topX + Math.cos(angle) * 23, topY + Math.sin(angle) * 19, topX, topY);
+          context.fillStyle = leafColor;
+          context.fill();
+          context.strokeStyle = "#466b3d55";
+          context.lineWidth = 1;
+          context.stroke();
+        }
+        context.restore();
+      }
+
+      function drawLandscape(progress, palms, time) {
+        const bounds = canvas.getBoundingClientRect();
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.round(bounds.width * ratio));
+        const height = Math.max(1, Math.round(bounds.height * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        const w = bounds.width;
+        const h = bounds.height;
+        const lush = progress >= 1;
+        const spring = currentScene === "spring";
+        const rainy = currentScene === "rain";
+        const sunset = currentScene === "sunset";
+        const sky = context.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, rainy ? "#778f9a" : (sunset ? "#cf876e" : (spring || lush ? "#a9d9ad" : "#f4cd85")));
+        sky.addColorStop(1, rainy ? "#d0d9c4" : (sunset ? "#f2c27d" : (spring || lush ? "#e2edb1" : "#f8e4ae")));
+        context.fillStyle = sky;
+        context.fillRect(0, 0, w, h);
+
+        context.beginPath();
+        context.arc(w * 0.78, sunset ? h * 0.61 : h * 0.24, Math.min(w, h) * 0.075, 0, Math.PI * 2);
+        context.fillStyle = sunset ? "#f7a15c" : (lush ? "#fff4bd" : "#fff0bc");
+        context.fill();
+
+        context.fillStyle = rainy ? "#809d86" : (spring || lush ? "#8dbd80" : (sunset ? "#b88368" : "#d2b87e"));
+        context.beginPath();
+        context.moveTo(0, h * 0.61);
+        context.quadraticCurveTo(w * 0.23, h * 0.39, w * 0.47, h * 0.61);
+        context.quadraticCurveTo(w * 0.77, h * 0.38, w, h * 0.58);
+        context.lineTo(w, h);
+        context.lineTo(0, h);
+        context.fill();
+
+        const groundGradient = context.createLinearGradient(0, h * 0.62, 0, h);
+        groundGradient.addColorStop(0, rainy ? "#698e65" : (spring || lush ? "#69a653" : (sunset ? "#a76c50" : "#d4ad68")));
+        groundGradient.addColorStop(1, rainy ? "#395e49" : (spring || lush ? "#286b48" : (sunset ? "#70483f" : "#b9824e")));
+        context.fillStyle = groundGradient;
+        context.beginPath();
+        context.moveTo(0, h * 0.7);
+        context.quadraticCurveTo(w * 0.3, h * 0.58, w * 0.57, h * 0.72);
+        context.quadraticCurveTo(w * 0.81, h * 0.62, w, h * 0.69);
+        context.lineTo(w, h);
+        context.lineTo(0, h);
+        context.fill();
+
+        const visiblePalms = Math.max(1, Math.min(palms, lush ? 38 : 24));
+        for (let index = 0; index < visiblePalms; index += 1) {
+          const spread = visiblePalms === 1 ? 0.51 : 0.08 + (index / (visiblePalms - 1)) * 0.84;
+          const x = w * spread + Math.sin(index * 9.2) * w * 0.016;
+          const ground = h * (0.76 + ((index * 17) % 21) / 100);
+          const scale = (0.58 + ((index * 13) % 30) / 100) * (0.72 + progress * 0.2);
+          context.fillStyle = lush ? "#367349" : "#9a7047";
+          context.beginPath();
+          context.ellipse(x, ground + 1, 20 * scale, 4 * scale, 0, 0, Math.PI * 2);
+          context.fill();
+          palm(x, ground, scale, lush ? (index % 2 ? "#3e8050" : "#4d8e55") : (index % 2 ? "#537344" : "#647b43"), lush ? "#795637" : "#895c3b");
+        }
+
+        if (lush || spring) {
+          const flowerCount = lush ? 44 : 26;
+          for (let flower = 0; flower < flowerCount; flower += 1) {
+            const x = ((flower * 67) % Math.max(1, Math.floor(w)));
+            const y = h * (0.78 + ((flower * 19) % 18) / 100);
+            context.fillStyle = ["#fff8df", "#edc96c", "#f5eee0"][flower % 3];
+            context.beginPath();
+            context.arc(x, y, flower % 4 === 0 ? 2.5 : 1.7, 0, Math.PI * 2);
+            context.fill();
+          }
+        } else {
+          for (let dune = 0; dune < 15; dune += 1) {
+            const x = ((dune * 139) % Math.max(1, Math.floor(w)));
+            const y = h * (0.78 + ((dune * 11) % 17) / 100);
+            context.fillStyle = "#8f714d88";
+            context.beginPath();
+            context.ellipse(x, y, 2 + (dune % 3), 1.5, 0, 0, Math.PI * 2);
+            context.fill();
+          }
+        }
+
+        if (rainy) {
+          drawStormCloud(w, h);
+          context.strokeStyle = "#e4f3f0a8";
+          context.lineWidth = 1.4;
+          context.beginPath();
+          for (const drop of rainDrops) {
+            drop.y += drop.speed;
+            if (drop.y > h) {
+              drop.y = -8;
+              drop.x = Math.random() * w;
+            }
+            context.moveTo(drop.x, drop.y);
+            context.lineTo(drop.x - 4, drop.y + 10);
+          }
+          context.stroke();
+        }
+
+        if (spring) drawBirds(w, h, time);
+
+        if (rainy && time < lightningUntil) {
+          context.fillStyle = "#effcff55";
+          context.fillRect(0, 0, w, h);
+          context.strokeStyle = "#fffce3";
+          context.lineWidth = 4;
+          context.lineJoin = "round";
+          context.beginPath();
+          context.moveTo(w * 0.31, h * 0.12);
+          context.lineTo(w * 0.27, h * 0.27);
+          context.lineTo(w * 0.31, h * 0.27);
+          context.lineTo(w * 0.24, h * 0.43);
+          context.stroke();
+        }
+
+        if (travelerActive && currentScene === "traveler") {
+          const travelerProgress = Math.min((time - travelerStartedAt) / 18000, 1);
+          const travelerX = w + 100 - travelerProgress * (w + 260);
+          drawTraveler(travelerX, h * 0.92, Math.max(0.62, Math.min(1, h / 300)), time);
+        }
+      }
+
+      function drawStormCloud(width, height) {
+        const cloudX = width * 0.29;
+        const cloudY = height * 0.2;
+        context.fillStyle = "#536a70";
+        context.beginPath();
+        context.ellipse(cloudX - 30, cloudY + 5, 29, 15, 0, 0, Math.PI * 2);
+        context.ellipse(cloudX, cloudY - 5, 34, 22, 0, 0, Math.PI * 2);
+        context.ellipse(cloudX + 32, cloudY + 5, 28, 16, 0, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      function drawBirds(width, height, time) {
+        const elapsed = time - sceneStartedAt;
+        context.strokeStyle = "#345747";
+        context.lineWidth = 2;
+        context.lineCap = "round";
+        for (let bird = 0; bird < 5; bird += 1) {
+          const x = width + 30 - ((elapsed * 0.07 + bird * 76) % (width + 100));
+          const y = height * (0.2 + (bird % 3) * 0.055) + Math.sin(elapsed / 230 + bird) * 7;
+          const wingLift = Math.sin(elapsed / 95 + bird) * 4;
+          const size = 0.8 + (bird % 3) * 0.12;
+          context.save();
+          context.translate(x, y);
+          context.scale(size, size);
+          context.beginPath();
+          context.moveTo(-8, 2);
+          context.quadraticCurveTo(-4, -2 - wingLift, 0, 1);
+          context.quadraticCurveTo(4, -2 - wingLift, 8, 2);
+          context.stroke();
+          context.restore();
+        }
+      }
+
+      function drawTraveler(x, ground, scale, time) {
+        const bob = Math.sin(time / 180) * 1.5;
+        context.save();
+        context.translate(x, ground + bob);
+        context.scale(scale, scale);
+
+        context.fillStyle = "#18382e35";
+        context.beginPath();
+        context.ellipse(35, 2, 57, 7, 0, 0, Math.PI * 2);
+        context.fill();
+
+        context.fillStyle = "#bd9562";
+        context.beginPath();
+        context.ellipse(35, -27, 34, 17, 0, 0, Math.PI * 2);
+        context.ellipse(26, -42, 12, 17, -0.2, 0, Math.PI * 2);
+        context.moveTo(56, -34);
+        context.quadraticCurveTo(65, -48, 62, -61);
+        context.lineTo(70, -69);
+        context.lineTo(81, -66);
+        context.lineTo(77, -58);
+        context.lineTo(72, -54);
+        context.lineTo(69, -30);
+        context.closePath();
+        context.fill();
+        context.fillStyle = "#684d38";
+        context.beginPath();
+        context.arc(74, -66, 1.5, 0, Math.PI * 2);
+        context.fill();
+
+        context.strokeStyle = "#765638";
+        context.lineWidth = 4;
+        context.lineCap = "round";
+        for (const legX of [13, 31, 51, 59]) {
+          const swing = Math.sin(time / 110 + legX) * 5;
+          context.beginPath();
+          context.moveTo(legX, -17);
+          context.lineTo(legX + swing, -3);
+          context.stroke();
+        }
+
+        context.fillStyle = "#7d4d3a";
+        context.fillRect(16, -43, 30, 7);
+        context.strokeStyle = "#e2c67e";
+        context.lineWidth = 2;
+        context.beginPath();
+        context.moveTo(20, -42);
+        context.lineTo(20, -36);
+        context.moveTo(41, -42);
+        context.lineTo(41, -36);
+        context.stroke();
+
+        context.strokeStyle = "#304f40";
+        context.lineWidth = 6;
+        context.beginPath();
+        context.moveTo(-4, -19);
+        context.lineTo(-4, -43);
+        context.stroke();
+        context.fillStyle = "#42664e";
+        context.beginPath();
+        context.moveTo(-15, -22);
+        context.lineTo(-12, -43);
+        context.quadraticCurveTo(-4, -49, 5, -43);
+        context.lineTo(8, -22);
+        context.closePath();
+        context.fill();
+        context.fillStyle = "#d9b58c";
+        context.beginPath();
+        context.arc(-4, -51, 7, 0, Math.PI * 2);
+        context.fill();
+        context.fillStyle = "#f0e6cb";
+        context.beginPath();
+        context.ellipse(-4, -57, 9, 4, 0, Math.PI, Math.PI * 2);
+        context.fill();
+        context.strokeStyle = "#d9b58c";
+        context.lineWidth = 3;
+        context.beginPath();
+        context.moveTo(3, -39);
+        context.lineTo(10, -32 + Math.sin(time / 140) * 3);
+        context.stroke();
+
+        context.restore();
+      }
+
+      function getAudioContext() {
+        if (!soundEnabled) return null;
+        const AudioContextType = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextType) return null;
+        if (!audioContext) audioContext = new AudioContextType();
+        if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+        return audioContext;
+      }
+
+      function playTone(frequency, type, duration, volume, delay = 0) {
+        const audio = getAudioContext();
+        if (!audio) return;
+        const start = audio.currentTime + delay;
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        oscillator.connect(gain);
+        gain.connect(audio.destination);
+        oscillator.start(start);
+        oscillator.stop(start + duration + 0.02);
+      }
+
+      function playRainSound(duration) {
+        const audio = getAudioContext();
+        if (!audio) return;
+        const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let index = 0; index < samples.length; index += 1) {
+          samples[index] = (Math.random() * 2 - 1) * 0.35;
+        }
+        const source = audio.createBufferSource();
+        const filter = audio.createBiquadFilter();
+        const volume = audio.createGain();
+        source.buffer = buffer;
+        source.loop = true;
+        filter.type = "lowpass";
+        filter.frequency.value = 1150;
+        volume.gain.value = 0.035;
+        source.connect(filter);
+        filter.connect(volume);
+        volume.connect(audio.destination);
+        source.start();
+        rainSource = source;
+        window.setTimeout(() => {
+          if (rainSource !== source) return;
+          volume.gain.setTargetAtTime(0.0001, audio.currentTime, 0.12);
+          window.setTimeout(() => {
+            try { source.stop(); } catch {}
+            if (rainSource === source) rainSource = null;
+          }, 500);
+        }, duration);
+      }
+
+      function stopRainSound() {
+        if (!rainSource) return;
+        try { rainSource.stop(); } catch {}
+        rainSource = null;
+      }
+
+      function animateScene(time) {
+        if (rainActive && time >= nextLightningAt) {
+          lightningUntil = time + 220;
+          nextLightningAt = time + 35000 + Math.random() * 30000;
+          playTone(82, "triangle", 0.65, 0.07);
+          playTone(112, "sine", 0.48, 0.04, 0.08);
+        }
+
+        if (travelerActive && time - travelerStartedAt >= 18000) {
+          travelerActive = false;
+          visitorMessage.hidden = true;
+        }
+
+        if (time - lastFrameAt >= 45 || lastFrameAt === 0) {
+          drawLandscape(Math.min(count / GOAL, 1), Math.floor(count / 1000) + 1, time);
+          lastFrameAt = time;
+        }
+
+        const springBirdsActive = currentScene === "spring";
+        if (rainActive || travelerActive || springBirdsActive) {
+          sceneFrame = window.requestAnimationFrame(animateScene);
+        } else {
+          sceneFrame = 0;
+          lastFrameAt = 0;
+        }
+      }
+
+      function startSceneAnimation() {
+        if (!sceneFrame) sceneFrame = window.requestAnimationFrame(animateScene);
+      }
+
+      function chooseHadith() {
+        try {
+          const savedIndex = Number.parseInt(localStorage.getItem(LAST_HADITH_KEY), 10);
+          if (Number.isInteger(savedIndex) && savedIndex >= 0) lastHadithIndex = savedIndex;
+        } catch {}
+
+        lastHadithIndex = (lastHadithIndex + 1) % HADITHS.length;
+        try {
+          localStorage.setItem(LAST_HADITH_KEY, String(lastHadithIndex));
+        } catch {}
+        return HADITHS[lastHadithIndex];
+      }
+
+      function beginNextScene() {
+        currentScene = SCENE_SEQUENCE[nextSceneIndex];
+        nextSceneIndex = (nextSceneIndex + 1) % SCENE_SEQUENCE.length;
+        sceneStartedAt = performance.now();
+        travelerActive = currentScene === "traveler";
+        travelerStartedAt = sceneStartedAt;
+        rainActive = currentScene === "rain";
+        lightningUntil = 0;
+        weatherLabel.hidden = !rainActive;
+        weatherLabel.textContent = rainActive ? "زخات مطر وبرق" : "";
+        visitorMessage.hidden = !travelerActive;
+
+        if (rainActive) {
+          rainDrops = Array.from({ length: 72 }, () => ({
+            x: Math.random() * canvas.clientWidth,
+            y: Math.random() * canvas.clientHeight,
+            speed: 3 + Math.random() * 4
+          }));
+          nextLightningAt = sceneStartedAt + 10000 + Math.random() * 15000;
+          playRainSound(12000);
+        } else if (currentScene === "spring") {
+          playTone(1568, "sine", 0.1, 0.025);
+          playTone(1976, "sine", 0.12, 0.025, 0.16);
+          playTone(1760, "sine", 0.1, 0.022, 0.34);
+        } else if (travelerActive) {
+          const hadith = chooseHadith();
+          visitorMessage.textContent = `قال النبي صلى الله عليه وسلم: «${hadith.text}» — ${hadith.source}`;
+          playTone(660, "triangle", 0.18, 0.045);
+          playTone(880, "sine", 0.24, 0.035, 0.17);
+        } else {
+          playTone(523, "sine", 0.24, 0.035);
+          playTone(392, "sine", 0.35, 0.03, 0.28);
+        }
+
+        render();
+        if (rainActive || travelerActive || currentScene === "spring") startSceneAnimation();
+        window.setTimeout(beginNextScene, SCENE_DURATION);
+      }
+
+      countButton.addEventListener("click", () => {
+        if (count < Number.MAX_SAFE_INTEGER) count += 1;
+        render();
+        saveCount(false);
+        saveStatus.textContent = "يُحفظ تقدمك تلقائيًا";
+        playTone(740, "sine", 0.07, 0.025);
+      });
+
+      saveButton.addEventListener("click", () => saveCount(true));
+
+      soundButton.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundButton.setAttribute("aria-pressed", String(soundEnabled));
+        soundButton.setAttribute("aria-label", soundEnabled ? "كتم الأصوات" : "تشغيل الأصوات");
+        soundButton.title = soundEnabled ? "كتم الأصوات" : "تشغيل الأصوات";
+        soundText.textContent = soundEnabled ? "الصوت يعمل" : "الصوت مكتوم";
+        if (!soundEnabled) stopRainSound();
+        else playTone(880, "sine", 0.09, 0.025);
+      });
+
+      resetButton.addEventListener("click", () => {
+        if (!window.confirm("هل تريد إعادة العداد والبستان إلى البداية؟")) return;
+        count = 0;
+        saveCount(false);
+        render();
+        saveStatus.textContent = "تمت إعادة العداد";
+      });
+
+      window.addEventListener("beforeunload", () => saveCount(false));
+      window.addEventListener("resize", render);
+      render();
+      beginNextScene();
+    })();
+  </script>
+</body>
+</html>
